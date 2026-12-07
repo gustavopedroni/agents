@@ -36,13 +36,14 @@ main() { # wrapper: com curl|bash, o bash lê o script inteiro antes de executar
     qwen extensions update --all </dev/null || true # install não atualiza o que já existe
     # shortcut: o qwen 0.29 aninha ou perde o mcp.json ({"mcpServers": {...}}) dos plugins do Claude; refaz no formato do qwen
     # (http → httpUrl). Remover quando `qwen mcp list` mostrar atlassian/figma/postman certos sem isto.
+    # O postman fica no qwen sem o MCP (só skills e hook).
     for d in ~/.qwen/extensions/*/; do
       f=$(jq -r '.mcpServers | strings' "$d/.claude-plugin/plugin.json" 2>/dev/null || true) # arquivo que o Claude usa
       for f in "$d/${f:-.mcp.json}" "$d/mcp.json"; do [ -f "$f" ] && break; done
       [ -f "$f" ] || continue
       jq --slurpfile m "$f" '.mcpServers = ($m[0].mcpServers // $m[0] | map_values(
           if .type == "sse" then {url, headers} elif .url then {httpUrl: .url, headers} else del(.type) end
-          | with_entries(select(.value != null))))' "$d/qwen-extension.json" >"$d/.q.tmp" && mv "$d/.q.tmp" "$d/qwen-extension.json"
+          | with_entries(select(.value != null)))) | del(.mcpServers.postman)' "$d/qwen-extension.json" >"$d/.q.tmp" && mv "$d/.q.tmp" "$d/qwen-extension.json"
     done
     # rules/ é para outros agentes e o Claude não lê; sem `paths:` o qwen avisa e pula (o postman repete nele o hook SessionStart)
     rm -rf ~/.qwen/extensions/*/rules
