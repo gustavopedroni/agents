@@ -38,8 +38,7 @@
     "ponytail@ponytail": true,
     "superpowers@claude-plugins-official": true,
     "mattpocock-skills@claude-plugins-official": true,
-    "linkedin-skills@linkedin-skills": true,
-    "postman@claude-plugins-official": true
+    "linkedin-skills@linkedin-skills": true
   },
   "extraKnownMarketplaces": {
     "claude-plugins-official": {
