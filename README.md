@@ -16,6 +16,7 @@ Clona o repo em `~/.local/share/agents` (mude com `AGENTS_DIR=...`) e instala:
 - **Plugins do Claude Code** (MCPs e o que só funciona no Claude: agents, comandos, hooks), com marketplaces, de [`claude/settings.json`](claude/settings.json).
   - Plugins com `false` em `enabledPlugins` são desabilitados.
 - **Os mesmos plugins no Qwen Code**, como extensões (`qwen extensions install owner/repo:plugin`, que converte plugin do Claude). Os com `false` não são instalados lá.
+  - Exceção: o figma. O MCP remoto do Figma recusa o qwen, então lá entra o [Framelink](https://github.com/GLips/Figma-Context-MCP) (só leitura). Ponha o token pessoal do Figma em `~/.qwen/.env` como `FIGMA_API_KEY=...`.
 - **`~/.claude/settings.json`**: vira symlink para o repo. O arquivo anterior vai para `settings.json.bak`.
 
 Requer `git`, `npx` (Node) e `jq`. `claude` e `qwen` são opcionais; sem eles, só as skills são instaladas.

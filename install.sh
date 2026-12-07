@@ -31,7 +31,8 @@ main() { # wrapper: com curl|bash, o bash lê o script inteiro antes de executar
   # Qwen Code: os mesmos plugins do Claude como extensões (o qwen converte plugin de marketplace do Claude: owner/repo:plugin)
   S="$DIR/claude/settings.json"
   if command -v qwen >/dev/null; then
-    jq -r '.extraKnownMarketplaces as $m | .enabledPlugins | to_entries[] | select(.value) | .key | split("@")
+    # figma fica de fora: o MCP remoto do Figma só aceita clientes aprovados e recusa o qwen (403 no registro OAuth)
+    jq -r '.extraKnownMarketplaces as $m | .enabledPlugins | to_entries[] | select(.value) | .key | select(startswith("figma@") | not) | split("@")
       | "\($m[.[1]].source.repo):\(.[0])"' "$S" | while read -r p; do qwen extensions install "$p" --consent </dev/null || true; done
     qwen extensions update --all </dev/null || true # install não atualiza o que já existe
     # shortcut: o qwen 0.29 aninha ou perde o mcp.json ({"mcpServers": {...}}) dos plugins do Claude; refaz no formato do qwen
@@ -44,6 +45,8 @@ main() { # wrapper: com curl|bash, o bash lê o script inteiro antes de executar
           if .type == "sse" then {url, headers} elif .url then {httpUrl: .url, headers} else del(.type) end
           | with_entries(select(.value != null))))' "$d/qwen-extension.json" >"$d/.q.tmp" && mv "$d/.q.tmp" "$d/qwen-extension.json"
     done
+    # No lugar dele, Figma só leitura via Framelink (REST API). Token pessoal em ~/.qwen/.env: FIGMA_API_KEY=...
+    qwen mcp add -s user -e 'FIGMA_API_KEY=$FIGMA_API_KEY' figma npx -y figma-developer-mcp --stdio </dev/null || true
   fi
 
   # Claude Code: marketplaces + plugins (trazem os MCPs) + settings
