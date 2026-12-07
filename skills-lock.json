@@ -1,32 +1,4 @@
 {
-  "version": 3,
-  "skills": {
-    "find-skills": {
-      "source": "vercel-labs/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/vercel-labs/skills.git",
-      "skillPath": "skills/find-skills/SKILL.md",
-      "skillFolderHash": "76a98a285cb0434f3d39e1a873823556330e398b",
-      "installedAt": "2026-09-29T16:20:58.889Z",
-      "updatedAt": "2026-10-12T17:58:35.997Z"
-    },
-    "jira-code-review": {
-      "source": "/home/gstvpedroni/Projects/gstvpedroni/agents",
-      "sourceType": "local",
-      "sourceUrl": "/home/gstvpedroni/Projects/gstvpedroni/agents",
-      "skillFolderHash": "69acc50df9d8bf6f67c835c4676e8cad8b0aa9e7f985dd8c047ad0ce41c29d8a",
-      "installedAt": "2026-10-12T17:59:15.803Z",
-      "updatedAt": "2026-10-12T17:59:15.803Z"
-    },
-    "jira-create-issue": {
-      "source": "/home/gstvpedroni/Projects/gstvpedroni/agents",
-      "sourceType": "local",
-      "sourceUrl": "/home/gstvpedroni/Projects/gstvpedroni/agents",
-      "skillFolderHash": "d0090120e743b8f32536f3c7a133bb4fe9a6c1d9051a89f2d44646c513e5afea",
-      "installedAt": "2026-10-12T17:59:15.805Z",
-      "updatedAt": "2026-10-12T17:59:15.805Z"
-    }
-  },
   "dismissed": {
     "findSkillsPrompt": true
   },
@@ -44,5 +16,44 @@
     "opencode",
     "warp",
     "zed"
-  ]
+  ],
+  "skills": {
+    "archify": {
+      "commit": "686cfe363487bfa7814840eba0a1f44f06b2c4c5",
+      "installedAt": "2026-10-14T17:54:26.413Z",
+      "skillFolderHash": "daf4c4b8f234956f3fe267b5063780040e1e1c00",
+      "skillPath": "archify/SKILL.md",
+      "source": "tt-a1i/archify",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/tt-a1i/archify.git",
+      "updatedAt": "2026-12-07T17:55:10.962Z"
+    },
+    "find-skills": {
+      "commit": "fc1cc73bceaeba2ffa1d1d8f8a0096663f504c6b",
+      "installedAt": "2026-09-29T16:20:58.889Z",
+      "skillFolderHash": "76a98a285cb0434f3d39e1a873823556330e398b",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "source": "vercel-labs/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/skills.git",
+      "updatedAt": "2026-12-07T17:55:13.592Z"
+    },
+    "jira-code-review": {
+      "installedAt": "2026-10-12T17:59:15.803Z",
+      "skillFolderHash": "6074d0ef387f154a32cb9804240153ed79453e8bca185f0b57467c9c17a4abaa",
+      "source": "/home/gstvpedroni/Projects/gstvpedroni/agents",
+      "sourceType": "local",
+      "sourceUrl": "/home/gstvpedroni/Projects/gstvpedroni/agents",
+      "updatedAt": "2026-12-07T17:55:14.845Z"
+    },
+    "jira-create-issue": {
+      "installedAt": "2026-10-12T17:59:15.805Z",
+      "skillFolderHash": "6ccb2f9b55ae1059e53934c0c12a4b68910b41ab189a3f3cde2f7663a5b746ab",
+      "source": "/home/gstvpedroni/Projects/gstvpedroni/agents",
+      "sourceType": "local",
+      "sourceUrl": "/home/gstvpedroni/Projects/gstvpedroni/agents",
+      "updatedAt": "2026-12-07T17:55:14.847Z"
+    }
+  },
+  "version": 3
 }

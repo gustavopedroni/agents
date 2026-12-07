@@ -19,18 +19,25 @@ main() { # wrapper: com curl|bash, o bash lê o script inteiro antes de executar
   [ -e ~/.agents/.skill-lock.json ] && [ ! -L ~/.agents/.skill-lock.json ] && mv ~/.agents/.skill-lock.json ~/.agents/.skill-lock.json.bak
   ln -sfn "$DIR/skills-lock.json" ~/.agents/.skill-lock.json
 
-  # Skills → ~/.agents/skills (canônico) + symlink em ~/.claude/skills
+  # Skills → ~/.agents/skills (canônico) + symlink em ~/.claude/skills e ~/.qwen/skills
   # 2+ agentes = modo symlink (com 1 só, o npx skills copia e ignora ~/.agents); universal = ~/.agents/skills
   # Reinstala tudo sempre: após um `git pull` o lock já tem os hashes novos e o `npx skills update` acharia que está em dia
-  skill() { npx -y skills add "$@" -g -a universal -a claude-code -y </dev/null; } # </dev/null: não consumir o stdin do while
+  skill() { npx -y skills add "$@" -g -a universal -a claude-code -a qwen-code -y </dev/null; } # </dev/null: não consumir o stdin do while
   jq -r '.skills | to_entries | map(select(.value.sourceType != "local")) | group_by(.value.source)[]
     | "\(.[0].value.source) \(map(.key) | join(" "))"' "$DIR/skills-lock.json" |
     while read -r src names; do skill "$src" --skill $names; done # 1 clone por origem; $names sem aspas de propósito
   skill "$DIR" --skill '*' # skills próprias
 
+  # Qwen Code: os mesmos plugins do Claude como extensões (o qwen converte plugin de marketplace do Claude: owner/repo:plugin)
+  S="$DIR/claude/settings.json"
+  if command -v qwen >/dev/null; then
+    jq -r '.extraKnownMarketplaces as $m | .enabledPlugins | to_entries[] | select(.value) | .key | split("@")
+      | "\($m[.[1]].source.repo):\(.[0])"' "$S" | while read -r p; do qwen extensions install "$p" --consent </dev/null || true; done
+    qwen extensions update --all </dev/null || true # install não atualiza o que já existe
+  fi
+
   # Claude Code: marketplaces + plugins (trazem os MCPs) + settings
   command -v claude >/dev/null || return 0
-  S="$DIR/claude/settings.json"
   jq -r '.extraKnownMarketplaces[].source | .repo // .url' "$S" | while read -r m; do claude plugin marketplace add "$m" </dev/null || true; done
   jq -r '.enabledPlugins | to_entries[] | select(.value) | .key' "$S" | while read -r p; do claude plugin install "$p" </dev/null || true; done
   jq -r '.enabledPlugins | to_entries[] | select(.value | not) | .key' "$S" | while read -r p; do claude plugin disable "$p" </dev/null || true; done

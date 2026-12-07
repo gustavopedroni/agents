@@ -1,5 +1,31 @@
 {
   "model": "opus",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node --no-warnings /var/home/gstvpedroni/Projects/gstvpedroni/mcp-tech-changes/src/cli.ts hook post-tool-use",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node --no-warnings /var/home/gstvpedroni/Projects/gstvpedroni/mcp-tech-changes/src/cli.ts hook session-start",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
   "enabledPlugins": {
     "atlassian@claude-plugins-official": true,
     "sentry@claude-plugins-official": true,
@@ -11,7 +37,9 @@
     "figma@claude-plugins-official": true,
     "ponytail@ponytail": true,
     "superpowers@claude-plugins-official": true,
-    "mattpocock-skills@claude-plugins-official": true
+    "mattpocock-skills@claude-plugins-official": true,
+    "linkedin-skills@linkedin-skills": true,
+    "postman@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "claude-plugins-official": {
@@ -24,6 +52,12 @@
       "source": {
         "source": "github",
         "repo": "DietrichGebert/ponytail"
+      }
+    },
+    "linkedin-skills": {
+      "source": {
+        "source": "github",
+        "repo": "sergebulaev/linkedin-skills"
       }
     }
   },

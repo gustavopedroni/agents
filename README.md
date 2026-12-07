@@ -1,6 +1,6 @@
 # agents
 
-Backup das minhas configs de agentes de IA (hoje: Claude Code).
+Backup das minhas configs de agentes de IA (hoje: Claude Code e Qwen Code).
 
 ## Instalar tudo
 
@@ -10,25 +10,26 @@ curl -fsSL https://raw.githubusercontent.com/gustavopedroni/agents/main/install.
 
 Clona o repo em `~/.local/share/agents` (mude com `AGENTS_DIR=...`) e instala:
 
-- **Skills** via [`npx skills`](https://skills.sh): cópia em `~/.agents/skills`, symlink em `~/.claude/skills`.
+- **Skills** via [`npx skills`](https://skills.sh): cópia em `~/.agents/skills`, symlink em `~/.claude/skills` e `~/.qwen/skills`.
   - Terceiros, registrados em [`skills-lock.json`](skills-lock.json) (o lock do `npx skills`; `~/.agents/.skill-lock.json` vira symlink para ele).
   - Próprias, em [`skills/`](skills).
 - **Plugins do Claude Code** (MCPs e o que só funciona no Claude: agents, comandos, hooks), com marketplaces, de [`claude/settings.json`](claude/settings.json).
   - Plugins com `false` em `enabledPlugins` são desabilitados.
+- **Os mesmos plugins no Qwen Code**, como extensões (`qwen extensions install owner/repo:plugin`, que converte plugin do Claude). Os com `false` não são instalados lá.
 - **`~/.claude/settings.json`**: vira symlink para o repo. O arquivo anterior vai para `settings.json.bak`.
 
-Requer `git`, `npx` (Node) e `jq`. O `claude` é opcional; sem ele, só as skills são instaladas.
+Requer `git`, `npx` (Node) e `jq`. `claude` e `qwen` são opcionais; sem eles, só as skills são instaladas.
 
 Só as skills próprias:
 
 ```sh
-npx skills add gstvpedroni/agents -g -a universal -a claude-code
+npx skills add gustavopedroni/agents -g -a universal -a claude-code -a qwen-code
 ```
 
 ## Adicionar uma skill nova
 
 ```sh
-npx skills add <owner/repo> --skill <nome> -g -a universal -a claude-code   # ou crie em ~/.claude/skills/<nome>
+npx skills add <owner/repo> --skill <nome> -g -a universal -a claude-code -a qwen-code   # ou crie em ~/.claude/skills/<nome>
 ./sync.sh                                                        # copia skills próprias para skills/ e atualiza marketplaces
 git add -A && git commit -m "skill: <nome>"
 ```
