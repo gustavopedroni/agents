@@ -32,8 +32,15 @@ main() { # wrapper: com curl|bash, o bash lê o script inteiro antes de executar
   S="$DIR/claude/settings.json"
   if command -v qwen >/dev/null; then
     # figma fica de fora: o MCP remoto do Figma só aceita clientes aprovados e recusa o qwen (403 no registro OAuth)
-    jq -r '.extraKnownMarketplaces as $m | .enabledPlugins | to_entries[] | select(.value) | .key | select(startswith("figma@") | not) | split("@")
+    # mattpocock-skills vem de um clone local, logo abaixo
+    jq -r '.extraKnownMarketplaces as $m | .enabledPlugins | to_entries[] | select(.value) | .key
+      | select(startswith("figma@") or startswith("mattpocock-skills@") | not) | split("@")
       | "\($m[.[1]].source.repo):\(.[0])"' "$S" | while read -r p; do qwen extensions install "$p" --consent </dev/null || true; done
+    # shortcut: o release do mattpocock-skills tem symlink (AGENTS.md), que o qwen 0.29 recusa, e o clone de fallback cai na
+    # pasta suja. Clone local (o repo é um marketplace dele mesmo) até o qwen corrigir; o update --all segue o clone.
+    M="$HOME/.local/share/qwen-plugin-src/mattpocock-skills"
+    git -C "$M" pull -q --ff-only 2>/dev/null || git clone -q --depth 1 https://github.com/mattpocock/skills.git "$M" || true
+    qwen extensions install "$M:mattpocock-skills" --consent </dev/null || true
     qwen extensions update --all </dev/null || true # install não atualiza o que já existe
     # shortcut: o qwen 0.29 aninha ou perde o mcp.json ({"mcpServers": {...}}) dos plugins do Claude; refaz no formato do qwen
     # (http → httpUrl). Remover quando `qwen mcp list` mostrar atlassian/figma certos sem isto.
