@@ -34,6 +34,16 @@ main() { # wrapper: com curl|bash, o bash lê o script inteiro antes de executar
     jq -r '.extraKnownMarketplaces as $m | .enabledPlugins | to_entries[] | select(.value) | .key | split("@")
       | "\($m[.[1]].source.repo):\(.[0])"' "$S" | while read -r p; do qwen extensions install "$p" --consent </dev/null || true; done
     qwen extensions update --all </dev/null || true # install não atualiza o que já existe
+    # shortcut: o qwen 0.29 aninha ou perde o mcp.json ({"mcpServers": {...}}) dos plugins do Claude; refaz no formato do qwen
+    # (http → httpUrl). Remover quando `qwen mcp list` mostrar atlassian/figma/postman certos sem isto.
+    for d in ~/.qwen/extensions/*/; do
+      f=$(jq -r '.mcpServers | strings' "$d/.claude-plugin/plugin.json" 2>/dev/null || true) # arquivo que o Claude usa
+      for f in "$d/${f:-.mcp.json}" "$d/mcp.json"; do [ -f "$f" ] && break; done
+      [ -f "$f" ] || continue
+      jq --slurpfile m "$f" '.mcpServers = ($m[0].mcpServers // $m[0] | map_values(
+          if .type == "sse" then {url, headers} elif .url then {httpUrl: .url, headers} else del(.type) end
+          | with_entries(select(.value != null))))' "$d/qwen-extension.json" >"$d/.q.tmp" && mv "$d/.q.tmp" "$d/qwen-extension.json"
+    done
   fi
 
   # Claude Code: marketplaces + plugins (trazem os MCPs) + settings
