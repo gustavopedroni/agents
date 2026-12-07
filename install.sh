@@ -45,8 +45,8 @@ main() { # wrapper: com curl|bash, o bash lê o script inteiro antes de executar
           if .type == "sse" then {url, headers} elif .url then {httpUrl: .url, headers} else del(.type) end
           | with_entries(select(.value != null)))) | del(.mcpServers.postman)' "$d/qwen-extension.json" >"$d/.q.tmp" && mv "$d/.q.tmp" "$d/qwen-extension.json"
     done
-    # rules/ é para outros agentes e o Claude não lê; sem `paths:` o qwen avisa e pula (o postman repete nele o hook SessionStart)
-    rm -rf ~/.qwen/extensions/*/rules
+    # A rule do postman não tem `paths:`: o qwen pula e avisa em toda sessão. O texto já vem pelo hook SessionStart dele.
+    rm -rf ~/.qwen/extensions/postman/rules
   fi
 
   # Claude Code: marketplaces + plugins (trazem os MCPs) + settings
