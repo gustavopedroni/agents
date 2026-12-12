@@ -19,24 +19,24 @@
   ],
   "skills": {
     "archify": {
-      "commit": "686cfe363487bfa7814840eba0a1f44f06b2c4c5",
+      "commit": "0533457447cf40c351ac2a1744ab642053b88a01",
       "installedAt": "2026-10-14T17:54:26.413Z",
       "skillFolderHash": "daf4c4b8f234956f3fe267b5063780040e1e1c00",
       "skillPath": "archify/SKILL.md",
       "source": "tt-a1i/archify",
       "sourceType": "github",
       "sourceUrl": "https://github.com/tt-a1i/archify.git",
-      "updatedAt": "2026-12-07T17:55:10.962Z"
+      "updatedAt": "2026-12-12T02:00:20.534Z"
     },
     "find-skills": {
-      "commit": "fc1cc73bceaeba2ffa1d1d8f8a0096663f504c6b",
+      "commit": "d6a9216cb6f70efaec9906aa923dd4a3d4b1f5a3",
       "installedAt": "2026-09-29T16:20:58.889Z",
       "skillFolderHash": "76a98a285cb0434f3d39e1a873823556330e398b",
       "skillPath": "skills/find-skills/SKILL.md",
       "source": "vercel-labs/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel-labs/skills.git",
-      "updatedAt": "2026-12-07T17:55:13.592Z"
+      "updatedAt": "2026-12-12T02:00:20.616Z"
     },
     "jira-code-review": {
       "installedAt": "2026-10-12T17:59:15.803Z",
